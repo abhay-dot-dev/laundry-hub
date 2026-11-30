@@ -21,9 +21,11 @@ const Signup = () => {
             setEmail('');
             setPassword('');
 
-            navigate('/login');
         } catch (err) {
             setError(err.response?.data?.message || err.message);
+            setTimeout(() => {
+                navigate('/login');
+            }, 1000);
         }
     }
 
